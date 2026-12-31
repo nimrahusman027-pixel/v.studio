@@ -5,16 +5,17 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f8f9fa;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f5;
-  --color-ink: #0f1419;
-  --color-ink-secondary: #4a5560;
-  --color-ink-muted: #64707d;
-  --color-hairline: #e2e6ea;
-  --color-cobalt: #1e40af;
-  --color-cobalt-hover: #1e3a8a;
-  --color-cobalt-soft: #eff3ff;
+  --color-canvas: #090d16;
+  --color-surface: #0f1623;
+  --color-surface-elevated: #141d2e;
+  --color-border-subtle: #1f2a3d;
+  --color-border-strong: #2d3b55;
+  --color-ink: #f8fafc;
+  --color-ink-secondary: #a3b1c6;
+  --color-ink-muted: #7c8ca3;
+  --color-indigo: #6366f1;
+  --color-indigo-hover: #4f46e5;
+  --color-cyan: #06b6d4;
 }
 
 @layer base {
@@ -22,6 +23,7 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    color-scheme: dark;
   }
 
   h1,
@@ -30,10 +32,11 @@
   h4,
   .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    outline: 2px solid #1e40af;
+    outline: 2px solid #06b6d4;
     outline-offset: 2px;
   }
 

@@ -1,54 +1,45 @@
-import { ABOUT_MEDIA, ABOUT_PRINCIPLES } from '../data/siteContent';
-import { MediaFrame } from './MediaFrame';
+import { PLATFORM_STATS } from '../data/nexusData';
 
 export function AboutSection() {
   return (
-    <section id="about" className="w-full py-20 sm:py-28 bg-white border-b border-[#E2E6EA]">
+    <section
+      id="about"
+      className="w-full py-20 sm:py-28 bg-[#0B101C] border-b border-[#1F2A3D]"
+    >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          {/* Editorial Craft Photography */}
-          <div className="lg:col-span-6 flex flex-col">
-            <MediaFrame
-              src={ABOUT_MEDIA.src}
-              alt={ABOUT_MEDIA.alt}
-              fallbackLabel="Studio Design Review"
-              className="w-full aspect-[4/3] lg:aspect-auto lg:h-full rounded-xl border border-[#E2E6EA]"
-            />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-6">
+            <p className="text-sm font-medium text-[#22D3EE] mb-3">About NexusTech</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F8FAFC] leading-[1.15] text-balance">
+              Infrastructure built for teams that would rather ship product.
+            </h2>
           </div>
 
-          {/* Narrative & 3 Numbered Principles */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <p className="text-sm font-medium text-[#1E40AF] mb-3">About the studio</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.15] text-[#0F1419] text-balance">
-                Senior designers and engineers working side by side—no handoff drift.
-              </h2>
-              <p className="mt-5 text-base sm:text-[17px] text-[#4A5560] leading-[1.65] max-w-[60ch]">
-                Most agencies split strategy, design, and engineering into separate silos. We keep a
-                compact, senior team on every project from the first discovery interview through
-                deployment, so every nuance of your product arrives intact.
-              </p>
-            </div>
-
-            <ol className="mt-10 divide-y divide-[#E2E6EA] border-t border-[#E2E6EA]">
-              {ABOUT_PRINCIPLES.map((principle) => (
-                <li key={principle.number} className="py-5 flex gap-4 sm:gap-5">
-                  <span className="font-mono text-sm font-medium text-[#64707D] tabular-nums shrink-0 pt-0.5">
-                    {principle.number}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-[#0F1419]">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm sm:text-[15px] text-[#4A5560] leading-[1.6]">
-                      {principle.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="lg:col-span-6 space-y-5 text-base text-[#A3B1C6] leading-[1.7]">
+            <p>
+              We founded NexusTech after spending years managing fragile CI pipelines, manual TLS
+              renewals, and multi-region failover scripts. Modern web software deserves a runtime
+              that behaves simply on day one and stays predictable under millions of requests.
+            </p>
+            <p>
+              Every push builds cleanly into an immutable edge artifact, routes through automated
+              security checks, and rolls out worldwide with instant rollback protection—no DevOps
+              bottlenecks required.
+            </p>
           </div>
         </div>
+
+        <dl className="mt-14 pt-12 border-t border-[#1F2A3D] grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+          {PLATFORM_STATS.map((stat) => (
+            <div key={stat.label} className="flex flex-col">
+              <dt className="order-2 mt-2 text-sm font-medium text-[#E2E8F0]">{stat.label}</dt>
+              <dd className="order-1 font-display text-3xl sm:text-4xl font-bold text-[#F8FAFC] tabular-nums">
+                {stat.value}
+              </dd>
+              <dd className="order-3 mt-1 text-xs text-[#7C8CA3]">{stat.context}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

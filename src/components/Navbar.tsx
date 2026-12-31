@@ -1,114 +1,105 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, SITE_BRAND } from '../data/siteContent';
+import { NAV_LINKS } from '../data/nexusData';
+import { NexusLogo } from './NexusLogo';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileOpen(false);
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
     };
-    if (mobileOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    if (mobileOpen) window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
-
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
 
   return (
     <header
       className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-white/95 backdrop-blur-md border-[#E2E6EA]'
-          : 'bg-[#F8F9FA]/95 backdrop-blur-sm border-transparent'
+          ? 'bg-[#090D16]/95 backdrop-blur-md border-[#1F2A3D]'
+          : 'bg-[#090D16]/85 backdrop-blur-sm border-transparent'
       }`}
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element brand wordmark */}
+        {/* Zone 1: Brand wordmark with exact SVG mark */}
         <a
           href="#top"
-          className="font-display text-xl font-bold tracking-tight text-[#0F1419] whitespace-nowrap shrink-0 hover:text-[#1E40AF] transition-colors"
+          className="inline-flex items-center gap-2.5 font-display text-xl font-bold text-[#F8FAFC] whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
         >
-          {SITE_BRAND}
+          <NexusLogo size={28} />
+          <span>NexusTech</span>
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
-          {NAV_ITEMS.map((item) => (
+        {/* Zone 2: Primary navigation links */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+          {NAV_LINKS.map((link) => (
             <a
-              key={item.href}
-              href={item.href}
-              className="relative py-1 text-sm font-medium text-[#4A5560] hover:text-[#0F1419] transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#1E40AF] after:transition-all after:duration-200 hover:after:w-full"
+              key={link.href}
+              href={link.href}
+              className="relative py-1 text-sm font-medium text-[#A3B1C6] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#06B6D4] after:transition-all after:duration-200 hover:after:w-full"
             >
-              {item.label}
+              {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action + mobile menu button */}
+        {/* Zone 3: Single primary action + mobile hamburger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-md bg-[#0F1419] text-white text-sm font-medium hover:bg-[#1E40AF] transition-colors duration-150 whitespace-nowrap shrink-0"
+            href="#get-started"
+            className="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-md bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors duration-150 whitespace-nowrap shrink-0"
           >
-            Start a Project
+            Get Started
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
+            aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#0F1419] hover:bg-[#E2E6EA]/60 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#F8FAFC] hover:bg-[#141D2E] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
-          id="mobile-navigation"
+          id="mobile-nav"
           aria-label="Mobile"
-          className="md:hidden border-t border-[#E2E6EA] bg-white px-5 py-4"
+          className="md:hidden border-t border-[#1F2A3D] bg-[#0B101C] px-5 py-4"
         >
-          <ul className="flex flex-col divide-y divide-[#F1F3F5]">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
+          <ul className="flex flex-col divide-y divide-[#1F2A3D]">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
                 <a
-                  href={item.href}
-                  onClick={handleNavClick}
-                  className="flex items-center h-12 text-base font-medium text-[#0F1419] hover:text-[#1E40AF] transition-colors"
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center h-12 text-base font-medium text-[#E2E8F0] hover:text-[#06B6D4] transition-colors"
                 >
-                  {item.label}
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
           <a
-            href="#contact"
-            onClick={handleNavClick}
-            className="mt-4 flex items-center justify-center w-full h-11 rounded-md bg-[#0F1419] text-white text-sm font-medium hover:bg-[#1E40AF] transition-colors"
+            href="#get-started"
+            onClick={() => setMobileOpen(false)}
+            className="mt-4 flex items-center justify-center w-full h-11 rounded-md bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors"
           >
-            Start a Project
+            Get Started
           </a>
         </nav>
       )}
