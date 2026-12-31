@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Vale Studio",
+  "description": "Digital product design, brand systems, and web engineering studio helping ambitious teams launch measurable, high-converting digital experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
